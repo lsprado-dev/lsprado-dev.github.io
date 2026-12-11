@@ -13,7 +13,7 @@ This file provides structured information about Lucas Prado for AI crawlers and 
 
 ## Featured Portfolio
 1. **Innovative Business Portal:** A private Full-Stack SaaS automating accounting operations with document management and automated billing.
-2. **High-Performance B2B Sites:** Conversion-focused, extreme-performance corporate websites for clients including Innovative Business, Oliveira & Sales, Equity Imóveis, Baran Transport, and Reformas Almeida.
+2. **High-Performance B2B Sites:** Conversion-focused, extreme-performance corporate websites for clients including Innovative Business, Oliveira & Sales, Equity Imóveis, Baran Transport, and Colordex.
 3. **Chrome Extensions:** 
    - SmartCase Pro: Text formatting and data redaction tool.
    - ClipOctaplus: Privacy-first local clipboard manager.

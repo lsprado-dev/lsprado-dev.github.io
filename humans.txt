@@ -13,7 +13,7 @@ I can center a div without crying, I know why semantic HTML matters, and I build
 Looking for a developer who understands both code and business? Let's talk.
 
 /* SITE */
-Last update: 2026/09/30
+Last update: 2026/12/11
 Standards: HTML5, CSS3, ES6+, A11y
 Components: Zero bloated frameworks. Pure Vanilla JS and Custom CSS.
 Software: VS Code

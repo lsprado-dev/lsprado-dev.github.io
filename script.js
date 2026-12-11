@@ -41,6 +41,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // O botão flutuante só aparece depois do topo, pra não tampar o título no celular
+    const floatBtn = document.querySelector('.whatsapp-btn');
+    const hero = document.querySelector('.hero');
+    if (floatBtn && hero && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+            floatBtn.classList.toggle('is-hidden', entry.isIntersecting);
+        }).observe(hero);
+    }
+
     // ================= EASTER EGG RECRUITERS & DEVS =================
     console.log(
         "%cOpa, hold on a minute!", 

@@ -23,7 +23,7 @@ Here are the main products highlighted in this portfolio:
   * **Legal Services:** *Oliveira & Sales* (Design focused on legal security and direct client-lawyer contact).
   * **Luxury Real Estate:** *Equity Imóveis* (AJAX smart search, market intelligence, and dynamic SEO).
   * **Logistics & Industry:** *Baran Transport* (Local SEO dominance, product catalogs, and material calculators).
-  * **Architecture & Construction:** *Reformas Almeida* (Conversion-focused design with project galleries for high-end clients).
+  * **Screen Printing Inks (Manufacturing):** *Colordex* (Product lines, where-to-buy guide and reseller sign-up for a Brazilian ink maker founded in 1992).
 * **Browser Extensions:**
   * **Câmbio Real-Time:** Quick and precise access to global currency rates directly from the browser without impacting performance.
   * **SmartCase Pro:** The ultimate developer tool for text formatting (camelCase, snake_case), data cleaning, and instantly redacting sensitive information.
