@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // O botão flutuante só aparece depois do topo, pra não tampar o título no celular
+    // Escondo o botão flutuante no topo porque no celular ele sentava em cima do meu título
     const floatBtn = document.querySelector('.whatsapp-btn');
     const hero = document.querySelector('.hero');
     if (floatBtn && hero && 'IntersectionObserver' in window) {

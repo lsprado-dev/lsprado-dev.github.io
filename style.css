@@ -1,11 +1,12 @@
-/* Paleta original: noite + roxo. O roxo agora aparece só onde importa. */
+/* Noite e roxo. Porque modo claro atrai insetos.
+   Regra que me dei: roxo só onde importa, senão vira balada. */
 :root {
     --bg: #0f0e17;
     --surface: #1a1a2e;
     --line: rgba(255, 255, 254, 0.1);
     --purple: #7f5af0;
     --purple-dark: #6a43dc;
-    --purple-light: #ac95f7;   /* roxo para texto sobre fundo escuro (contraste AA) */
+    --purple-light: #ac95f7;   /* roxo mais claro pra dar pra ler (acessibilidade agradece) */
     --text: #fffffe;
     --muted: #a7a9be;
     --green: #0cce6b;
@@ -143,7 +144,7 @@ p { text-wrap: pretty; }
 .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; }
 .project { display: flex; flex-direction: column; }
 
-/* A assinatura do portfólio: cada cliente dentro de uma janela de navegador */
+/* Cada cliente numa janelinha de navegador, pra ver que o site existe de verdade */
 .window {
     display: block;
     border: 1px solid var(--line);

@@ -150,7 +150,14 @@
   </footer>
 
 <script>
-// ================= TEXTOS =================
+// Oi! Se você veio fuçar o código, puxa uma cadeira.
+// (Recruiter? Hi! This is my Corgi game: plain JavaScript, canvas, no libs, no images.)
+//
+// Comecei como um clone do dinossauro do Chrome, só que com um corgi,
+// porque corgi é melhor. Aí fui me empolgando: pulo duplo, escudo, missões...
+// Se passar de 672, me chama que eu quero revanche.
+
+// --- textos, nos mesmos 4 idiomas do portfólio ---
 const TEXTS = {
   en: { best: 'Best', score: 'Score', sound: 'Sound', readyT: 'Ready to run?', readyP: 'Jump the cacti and 404s, grab bones and the 100 shield.', missions: 'Missions', done: 'Mission complete', m: { bones: 'Grab 5 bones in one run', night: 'Survive until nightfall', double: 'Do 10 double jumps in one run', shield: 'Smash something with the 100 shield', pro: 'Score 500 points' }, start: 'Start', overT: 'Game over', overP: n => `You scored ${n} points.`, record: n => `New record: ${n} points!`, again: 'Play again', pauseT: 'Paused', pauseP: 'The corgi is catching its breath.', resume: 'Keep running', hint: 'Tap or Space to jump. Tap again in the air for a double jump.' },
   pt: { best: 'Recorde', score: 'Pontos', sound: 'Som', readyT: 'Bora correr?', readyP: 'Pule cactos e erros 404, pegue ossos e o escudo 100.', missions: 'Missões', done: 'Missão cumprida', m: { bones: 'Pegue 5 ossos numa corrida', night: 'Sobreviva até anoitecer', double: 'Faça 10 pulos duplos numa corrida', shield: 'Quebre algo com o escudo 100', pro: 'Faça 500 pontos' }, start: 'Começar', overT: 'Fim de jogo', overP: n => `Você fez ${n} pontos.`, record: n => `Recorde novo: ${n} pontos!`, again: 'Jogar de novo', pauseT: 'Pausado', pauseP: 'O corgi está recuperando o fôlego.', resume: 'Continuar', hint: 'Toque ou Espaço para pular. Toque de novo no ar para o pulo duplo.' },
@@ -158,7 +165,7 @@ const TEXTS = {
   pl: { best: 'Rekord', score: 'Wynik', sound: 'Dźwięk', readyT: 'Gotowy do biegu?', readyP: 'Przeskakuj kaktusy i błędy 404, zbieraj kości i tarczę 100.', missions: 'Misje', done: 'Misja wykonana', m: { bones: 'Zbierz 5 kości w jednym biegu', night: 'Dotrwaj do nocy', double: 'Zrób 10 podwójnych skoków w jednym biegu', shield: 'Rozbij coś tarczą 100', pro: 'Zdobądź 500 punktów' }, start: 'Start', overT: 'Koniec gry', overP: n => `Twój wynik: ${n}.`, record: n => `Nowy rekord: ${n}!`, again: 'Zagraj jeszcze raz', pauseT: 'Pauza', pauseP: 'Corgi łapie oddech.', resume: 'Biegnij dalej', hint: 'Dotknij lub naciśnij spację, by skoczyć. Dotknij w locie, by skoczyć drugi raz.' },
 };
 
-// O jogo usa o idioma da página do portfólio que o carregou (ou o do navegador)
+// Se o portfólio tá em polonês, o corgi fala polonês. Sem isso, vou pelo navegador.
 function detectLang() {
   let lang = new URLSearchParams(location.search).get('lang');
   if (!lang) {
@@ -170,7 +177,9 @@ function detectLang() {
 const LANG = detectLang();
 const T = TEXTS[LANG];
 
-// ================= PIXEL ART (sem imagens externas) =================
+// --- o elenco ---
+// Desenhei tudo com letrinhas: cada letra é um pixel. Antes eu puxava imagem
+// de site dos outros e um dia elas iam sumir. Assim o corgi é meu e não foge.
 const PALETTE = { o: '#e8923a', w: '#fff4e2', k: '#2b2230', p: '#f08a9b', g: '#e4dcff', b: '#fdf6e3', s: '#c9b99a', r: '#ff5470' };
 
 const CORGI_BODY = [
@@ -225,7 +234,7 @@ const BONE = [
   'bb.....bb',
 ];
 
-const PX = 3; // tamanho de cada pixel do desenho
+const PX = 3; // quanto maior, mais gordinho o corgi
 
 function drawSprite(rows, x, y) {
   for (let r = 0; r < rows.length; r++) {
@@ -233,13 +242,13 @@ function drawSprite(rows, x, y) {
       const color = PALETTE[rows[r][c]];
       if (!color) continue;
       ctx.fillStyle = color;
-      // o +0.5 evita frestas entre os pixels quando a tela é redimensionada
+      // esse +0.5 é pra não aparecer risquinho entre os pixels. Gambiarra? Sim. Funciona? Também.
       ctx.fillRect(Math.round(x) + c * PX, Math.round(y) + r * PX, PX + 0.5, PX + 0.5);
     }
   }
 }
 
-// ================= ESTADO =================
+// --- configurações e estado do jogo ---
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
 const $ = id => document.getElementById(id);
@@ -253,11 +262,11 @@ const MAX_SPEED = 620;
 const CORGI_W = 72;
 const CORGI_H = 48;
 const CORGI_X = 40;
-const CYCLE = 250; // pontos para virar dia/noite
+const CYCLE = 250; // a cada 250 pontos anoitece (ou amanhece)
 const DOUBLE_JUMP_SPEED = 560;
 const MISSIONS = ['bones', 'night', 'double', 'shield', 'pro'];
 
-let W = 800, H = 360; // tamanho do mundo (recalculado no resize)
+let W = 800, H = 360; // o resize() ajusta isso pra cada tela
 
 const game = {
   mode: 'ready', // ready | running | paused | over
@@ -266,17 +275,17 @@ const game = {
   speed: START_SPEED,
   y: 0,          // altura do corgi acima do chão
   vy: 0,
-  jumpQueued: 0, // aceita o toque um pouquinho antes de pousar
+  jumpQueued: 0, // se apertar um tiquinho antes de pousar, eu perdoo
   obstacles: [],
   bones: [],
   pickups: [],
   particles: [],
   nextIn: 0,
   distance: 0,
-  night: 0,      // 0 = dia, 1 = noite (transição suave)
+  night: 0,      // 0 é dia, 1 é noite, e no meio é o pôr do sol
   time: 0,
   overAt: 0,
-  jumps: 0,      // 0 no chão, 1 pulou, 2 usou o pulo duplo
+  jumps: 0,      // 0 no chão, 1 pulou, 2 já gastou o duplo
   shield: false,
   boneCount: 0,
   doubleCount: 0,
@@ -310,9 +319,9 @@ try { game.best = parseInt(localStorage.getItem('corgiHighScore'), 10) || 0; } c
 const clouds = Array.from({ length: 5 }, (_, i) => ({ x: i * 220 + Math.random() * 120, y: 20 + Math.random() * 90, s: 0.7 + Math.random() * 0.7 }));
 const stars = Array.from({ length: 40 }, () => ({ x: Math.random(), y: Math.random() * 0.65, r: Math.random() < 0.2 ? 3 : 2, t: Math.random() * 6 }));
 
-// ================= SOM =================
+// --- som (feito no braço com WebAudio, sem mp3) ---
 let audio = null;
-let muted = true; // começa mudo
+let muted = true; // ninguém merece site que já abre fazendo barulho
 
 function beep(type, from, to, length, volume) {
   if (muted || !audio) return;
@@ -330,7 +339,7 @@ function beep(type, from, to, length, volume) {
   osc.stop(now + length);
 }
 
-// ================= CONTROLES =================
+// --- controles ---
 function showPanel(title, text, button, isRecord) {
   $('panel-title').textContent = title;
   $('panel-text').textContent = text;
@@ -362,7 +371,7 @@ function pause() {
 function press() {
   if (game.mode === 'running') { game.jumpQueued = 0.12; return; }
   if (game.mode === 'paused') return resume();
-  // pequena trava pra não reiniciar sem querer logo depois de morrer
+  // meio segundo de luto antes de poder recomeçar, senão você pula a tela sem querer
   if (game.mode === 'over' && performance.now() - game.overAt < 500) return;
   start();
 }
@@ -375,13 +384,13 @@ const JUMP_KEYS = ['Space', 'ArrowUp', 'KeyW'];
 
 window.addEventListener('keydown', e => {
   if (!JUMP_KEYS.includes(e.code)) return;
-  if (e.target.tagName === 'BUTTON') return; // o botão focado já trata a tecla
+  if (e.target.tagName === 'BUTTON') return; // se o foco tá num botão, deixa ele resolver
   e.preventDefault();
   if (!e.repeat) press();
 });
 window.addEventListener('keyup', e => { if (JUMP_KEYS.includes(e.code)) release(); });
 
-// pointerdown cobre mouse, dedo e caneta de uma vez (sem pulo duplicado no celular)
+// pointerdown serve pra mouse e dedo. Antes eu ouvia os dois e no celular contava em dobro.
 canvas.addEventListener('pointerdown', e => { e.preventDefault(); canvas.focus({ preventScroll: true }); press(); });
 window.addEventListener('pointerup', release);
 window.addEventListener('pointercancel', release);
@@ -400,14 +409,14 @@ $('mute-btn').addEventListener('click', () => {
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 window.addEventListener('blur', pause);
 
-// ================= LÓGICA =================
+// --- a lógica ---
 const isNightAt = score => Math.floor(score / CYCLE) % 2 === 1;
 
 function spawn() {
   const night = isNightAt(game.score);
   const x = W + 20;
   const roll = Math.random();
-  // voador alto: passe por baixo, NÃO pule
+  // pegadinha: quando o bicho vem voando alto, NÃO pula
   const lift = () => Math.random() < 0.35 ? 64 : 6;
 
   if (night && roll < 0.5) {
@@ -422,7 +431,7 @@ function spawn() {
     game.obstacles.push({ type: 'cactus', x, w: k.w, h: k.h, n: k.n, lift: 0 });
   }
 
-  // distância sempre suficiente pra pousar e pular de novo
+  // o jogo pode ser difícil, mas nunca impossível: sempre dá tempo de pousar
   game.nextIn = game.speed * (0.85 + Math.random() * 0.75);
 
   const gapX = x + game.nextIn / 2;
@@ -445,7 +454,7 @@ function update(dt) {
   const move = game.speed * dt;
   game.distance += move;
 
-  // pulo e pulo duplo
+  // pulo, e o famoso pulo duplo (corgi desafiando a física)
   if (game.jumpQueued > 0) {
     game.jumpQueued -= dt;
     if (game.y === 0) {
@@ -479,14 +488,14 @@ function update(dt) {
   game.nextIn -= move;
   if (game.nextIn <= 0) spawn();
 
-  // caixa de colisão um pouco menor que o desenho, pra ser justo
+  // a colisão é menor que o desenho de propósito. Morrer por causa da orelha seria sacanagem.
   const dog = { x: CORGI_X + 12, y: game.y + 4, w: CORGI_W - 22, h: CORGI_H - 16 };
 
   for (const o of game.obstacles) {
     o.x -= move;
     if (!overlaps(dog, { x: o.x + 5, y: o.lift, w: o.w - 10, h: o.h - 6 })) continue;
     if (!game.shield) return gameOver();
-    // o escudo quebra o obstáculo e salva o corgi
+    // nota 100 no PageSpeed protege até corgi
     game.shield = false;
     o.broken = true;
     dust(16, o.lift + 15);
@@ -534,7 +543,7 @@ function gameOver() {
   showPanel(T.overT, isRecord ? T.record(final) : T.overP(final), T.again, isRecord);
 }
 
-// ================= DESENHO =================
+// --- desenhando tudo ---
 function mix(a, b, t) {
   return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
 }
@@ -566,7 +575,7 @@ function drawError(o, base) {
   ctx.fillText('404', x + o.w / 2, base - o.h + 14);
 }
 
-// escudo "100", igual a nota verde do PageSpeed
+// o escudo é a bolinha verde do PageSpeed. Quem é dev vai entender a piada.
 function drawBadge(x, y) {
   ctx.fillStyle = '#0f0e17';
   ctx.beginPath();
@@ -587,7 +596,7 @@ function draw() {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  // céu: dia lilás, noite no tom de fundo do portfólio
+  // céu roxo, claro. A noite é a mesma cor do fundo do meu portfólio
   const sky = ctx.createLinearGradient(0, 0, 0, base);
   sky.addColorStop(0, mix([106, 74, 214], [15, 14, 23], n));
   sky.addColorStop(1, mix([183, 161, 250], [44, 36, 82], n));
@@ -618,7 +627,7 @@ function draw() {
     ctx.fillRect(c.x + 12 * c.s, y - 9 * c.s, 30 * c.s, 9 * c.s);
   }
 
-  // duas camadas de prédios ao fundo (parallax)
+  // duas fileiras de prédios em velocidades diferentes, o truque mais velho pra dar profundidade
   const skyline = (speed, step, heights, color) => {
     ctx.fillStyle = color;
     const offset = game.distance * speed;
@@ -666,7 +675,7 @@ function draw() {
   const sprite = CORGI_BODY.concat(legs);
   const top = base - game.y - sprite.length * PX;
   if (game.mode === 'over') {
-    // capotou: patinhas pro ar
+    // capotou. patinhas pro ar. F no chat.
     ctx.save();
     ctx.translate(0, top * 2 + sprite.length * PX);
     ctx.scale(1, -1);
@@ -686,7 +695,7 @@ function draw() {
     ctx.globalAlpha = 1;
   }
 
-  // aviso de missão cumprida
+  // aquele avisinho gostoso de missão cumprida
   if (game.toast && game.time < game.toast.until && game.mode === 'running') {
     ctx.font = '600 14px Poppins, sans-serif';
     const tw = ctx.measureText(game.toast.text).width + 24;
@@ -698,8 +707,8 @@ function draw() {
 }
 
 
-// ================= LOOP =================
-// Passo fixo: o jogo roda na mesma velocidade em telas de 60, 120 ou 144 Hz
+// --- o loop ---
+// Passo fixo. Sem isso, em celular de 120 Hz o corgi corria o dobro (coitado).
 const STEP = 1 / 120;
 let last = performance.now();
 let acc = 0;
@@ -734,7 +743,7 @@ function frame(now) {
 function resize() {
   const rect = canvas.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
-  // mostra pelo menos 520 x 260 unidades de mundo, em qualquer tela
+  // garante que sempre dá pra ver o obstáculo chegando, até em tela pequena
   const scale = Math.min(rect.width / 520, rect.height / 260);
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   W = rect.width / scale;
@@ -745,7 +754,7 @@ function resize() {
   ctx.imageSmoothingEnabled = false;
 }
 
-// ================= INÍCIO =================
+// --- partiu ---
 document.documentElement.lang = LANG;
 $('best-label').textContent = T.best;
 $('score-label').textContent = T.score;
