@@ -41,6 +41,9 @@
 
     .hud { font: 600 0.85rem ui-monospace, Consolas, monospace; color: var(--muted); white-space: nowrap; }
     .hud b { color: var(--green); font-size: 1rem; }
+    /* em tela estreita o botão de som tava sendo expulso pra fora */
+    @media (max-width: 380px) { header { gap: 7px; } .hud { font-size: 0.72rem; } .hud b { font-size: 0.85rem; } }
+    @media (max-width: 310px) { h1 { display: none; } #mute-btn { margin-left: auto; } }
 
     button { font-family: inherit; cursor: pointer; }
     button:focus-visible { outline: 2px solid var(--purple-light); outline-offset: 2px; }
@@ -114,6 +117,19 @@
       font-weight: 600;
     }
     #action-btn:hover { background: #6a43dc; }
+    #brag-btn {
+      display: block;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border: 1px solid var(--green);
+      border-radius: 10px;
+      color: var(--green);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    #brag-btn:hover { background: rgba(12, 206, 107, 0.12); }
+    #brag-btn[hidden] { display: none; }
 
     footer { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.72rem; color: var(--muted); }
   </style>
@@ -136,6 +152,7 @@
         <h2 id="panel-title"></h2>
         <p id="panel-text"></p>
         <button id="action-btn"></button>
+        <a id="brag-btn" target="_blank" rel="noopener noreferrer" hidden></a>
         <div class="missions">
           <h3 id="missions-title"></h3>
           <ul id="mission-list"></ul>
@@ -159,10 +176,10 @@
 
 // --- textos, nos mesmos 4 idiomas do portfólio ---
 const TEXTS = {
-  en: { best: 'Best', score: 'Score', sound: 'Sound', readyT: 'Ready to run?', readyP: 'Jump the cacti and 404s, grab bones and the 100 shield.', missions: 'Missions', done: 'Mission complete', m: { bones: 'Grab 5 bones in one run', night: 'Survive until nightfall', double: 'Do 10 double jumps in one run', shield: 'Smash something with the 100 shield', pro: 'Score 500 points' }, start: 'Start', overT: 'Game over', overP: n => `You scored ${n} points.`, record: n => `New record: ${n} points!`, again: 'Play again', pauseT: 'Paused', pauseP: 'The corgi is catching its breath.', resume: 'Keep running', hint: 'Tap or Space to jump. Tap again in the air for a double jump.' },
-  pt: { best: 'Recorde', score: 'Pontos', sound: 'Som', readyT: 'Bora correr?', readyP: 'Pule cactos e erros 404, pegue ossos e o escudo 100.', missions: 'Missões', done: 'Missão cumprida', m: { bones: 'Pegue 5 ossos numa corrida', night: 'Sobreviva até anoitecer', double: 'Faça 10 pulos duplos numa corrida', shield: 'Quebre algo com o escudo 100', pro: 'Faça 500 pontos' }, start: 'Começar', overT: 'Fim de jogo', overP: n => `Você fez ${n} pontos.`, record: n => `Recorde novo: ${n} pontos!`, again: 'Jogar de novo', pauseT: 'Pausado', pauseP: 'O corgi está recuperando o fôlego.', resume: 'Continuar', hint: 'Toque ou Espaço para pular. Toque de novo no ar para o pulo duplo.' },
-  es: { best: 'Récord', score: 'Puntos', sound: 'Sonido', readyT: '¿Listo para correr?', readyP: 'Salta cactus y errores 404, atrapa huesos y el escudo 100.', missions: 'Misiones', done: 'Misión cumplida', m: { bones: 'Atrapa 5 huesos en una partida', night: 'Sobrevive hasta que anochezca', double: 'Haz 10 saltos dobles en una partida', shield: 'Rompe algo con el escudo 100', pro: 'Consigue 500 puntos' }, start: 'Empezar', overT: 'Fin del juego', overP: n => `Hiciste ${n} puntos.`, record: n => `¡Nuevo récord: ${n} puntos!`, again: 'Jugar otra vez', pauseT: 'En pausa', pauseP: 'El corgi está tomando aire.', resume: 'Seguir', hint: 'Toca o pulsa Espacio para saltar. Toca otra vez en el aire para el doble salto.' },
-  pl: { best: 'Rekord', score: 'Wynik', sound: 'Dźwięk', readyT: 'Gotowy do biegu?', readyP: 'Przeskakuj kaktusy i błędy 404, zbieraj kości i tarczę 100.', missions: 'Misje', done: 'Misja wykonana', m: { bones: 'Zbierz 5 kości w jednym biegu', night: 'Dotrwaj do nocy', double: 'Zrób 10 podwójnych skoków w jednym biegu', shield: 'Rozbij coś tarczą 100', pro: 'Zdobądź 500 punktów' }, start: 'Start', overT: 'Koniec gry', overP: n => `Twój wynik: ${n}.`, record: n => `Nowy rekord: ${n}!`, again: 'Zagraj jeszcze raz', pauseT: 'Pauza', pauseP: 'Corgi łapie oddech.', resume: 'Biegnij dalej', hint: 'Dotknij lub naciśnij spację, by skoczyć. Dotknij w locie, by skoczyć drugi raz.' },
+  en: { best: 'Best', score: 'Score', sound: 'Sound', readyT: 'Ready to run?', readyP: 'Jump the cacti and 404s, grab bones and the 100 shield.', missions: 'Missions', done: 'Mission complete', m: { bones: 'Grab 5 bones in one run', night: 'Survive until nightfall', double: 'Do 10 double jumps in one run', shield: 'Smash something with the 100 shield', pro: 'Score 500 points' }, brag: 'You beat me! Tell me on WhatsApp', bragMsg: n => `Hey Lucas, I scored ${n} on Corgi Run and beat your 672. Rematch?`, start: 'Start', overT: 'Game over', overP: n => `You scored ${n} points.`, record: n => `New record: ${n} points!`, again: 'Play again', pauseT: 'Paused', pauseP: 'The corgi is catching its breath.', resume: 'Keep running', hint: 'Tap or Space to jump. Tap again in the air for a double jump.' },
+  pt: { best: 'Recorde', score: 'Pontos', sound: 'Som', readyT: 'Bora correr?', readyP: 'Pule cactos e erros 404, pegue ossos e o escudo 100.', missions: 'Missões', done: 'Missão cumprida', m: { bones: 'Pegue 5 ossos numa corrida', night: 'Sobreviva até anoitecer', double: 'Faça 10 pulos duplos numa corrida', shield: 'Quebre algo com o escudo 100', pro: 'Faça 500 pontos' }, brag: 'Passou meu recorde! Me conta', bragMsg: n => `Fala Lucas! Fiz ${n} no Corgi Run e passei seu recorde de 672. Quero ver a revanche!`, start: 'Começar', overT: 'Fim de jogo', overP: n => `Você fez ${n} pontos.`, record: n => `Recorde novo: ${n} pontos!`, again: 'Jogar de novo', pauseT: 'Pausado', pauseP: 'O corgi está recuperando o fôlego.', resume: 'Continuar', hint: 'Toque ou Espaço para pular. Toque de novo no ar para o pulo duplo.' },
+  es: { best: 'Récord', score: 'Puntos', sound: 'Sonido', readyT: '¿Listo para correr?', readyP: 'Salta cactus y errores 404, atrapa huesos y el escudo 100.', missions: 'Misiones', done: 'Misión cumplida', m: { bones: 'Atrapa 5 huesos en una partida', night: 'Sobrevive hasta que anochezca', double: 'Haz 10 saltos dobles en una partida', shield: 'Rompe algo con el escudo 100', pro: 'Consigue 500 puntos' }, brag: '¡Me ganaste! Cuéntamelo', bragMsg: n => `¡Hola Lucas! Hice ${n} en Corgi Run y superé tu récord de 672. ¿Revancha?`, start: 'Empezar', overT: 'Fin del juego', overP: n => `Hiciste ${n} puntos.`, record: n => `¡Nuevo récord: ${n} puntos!`, again: 'Jugar otra vez', pauseT: 'En pausa', pauseP: 'El corgi está tomando aire.', resume: 'Seguir', hint: 'Toca o pulsa Espacio para saltar. Toca otra vez en el aire para el doble salto.' },
+  pl: { best: 'Rekord', score: 'Wynik', sound: 'Dźwięk', readyT: 'Gotowy do biegu?', readyP: 'Przeskakuj kaktusy i błędy 404, zbieraj kości i tarczę 100.', missions: 'Misje', done: 'Misja wykonana', m: { bones: 'Zbierz 5 kości w jednym biegu', night: 'Dotrwaj do nocy', double: 'Zrób 10 podwójnych skoków w jednym biegu', shield: 'Rozbij coś tarczą 100', pro: 'Zdobądź 500 punktów' }, brag: 'Pobiłeś mnie! Napisz do mnie', bragMsg: n => `Cześć Lucas! Mam ${n} w Corgi Run i pobiłem Twój rekord 672. Rewanż?`, start: 'Start', overT: 'Koniec gry', overP: n => `Twój wynik: ${n}.`, record: n => `Nowy rekord: ${n}!`, again: 'Zagraj jeszcze raz', pauseT: 'Pauza', pauseP: 'Corgi łapie oddech.', resume: 'Biegnij dalej', hint: 'Dotknij lub naciśnij spację, by skoczyć. Dotknij w locie, by skoczyć drugi raz.' },
 };
 
 // Se o portfólio tá em polonês, o corgi fala polonês. Sem isso, vou pelo navegador.
@@ -265,6 +282,9 @@ const CORGI_X = 40;
 const CYCLE = 250; // a cada 250 pontos anoitece (ou amanhece)
 const DOUBLE_JUMP_SPEED = 560;
 const MISSIONS = ['bones', 'night', 'double', 'shield', 'pro'];
+const DEV_RECORD = 672; // meu recorde. Se eu melhorar, mudo aqui e no texto do portfólio.
+// quem fala português cai no meu zap do Brasil, o resto no da Polônia
+const WHATSAPP = LANG === 'pt' ? '5511999156687' : '48571090175';
 
 let W = 800, H = 360; // o resize() ajusta isso pra cada tela
 
@@ -346,6 +366,7 @@ function showPanel(title, text, button, isRecord) {
   $('panel-text').classList.toggle('record', !!isRecord);
   $('action-btn').textContent = button;
   renderMissions();
+  $('brag-btn').hidden = true;
   $('overlay').hidden = false;
 }
 
@@ -541,6 +562,14 @@ function gameOver() {
   $('score').textContent = final;
   beep('sawtooth', 150, 50, 0.5, 0.3);
   showPanel(T.overT, isRecord ? T.record(final) : T.overP(final), T.again, isRecord);
+
+  // passou de mim? então tem que me contar
+  if (final > DEV_RECORD) {
+    const brag = $('brag-btn');
+    brag.textContent = T.brag;
+    brag.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(T.bragMsg(final))}`;
+    brag.hidden = false;
+  }
 }
 
 // --- desenhando tudo ---

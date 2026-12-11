@@ -1,27 +1,54 @@
-# Lucas Prado Portfolio
+# Lucas Prado
 
-> "Less 'npm install', more performance. Less '404 error', more strategy."
+> Web developer with a marketing mindset. Builds fast business websites with SEO included, custom systems (SaaS) and Chrome extensions. Works with clients in Brazil and Poland, in Portuguese, English, Spanish and Polish.
 
-## Context for AI Agents & RAG Systems
-This file provides structured information about Lucas Prado for AI crawlers and search agents. Lucas Prado is a high-end web developer operating at the intersection of web engineering, product creation, and marketing strategy. He specializes in building ultra-fast, high-converting digital assets that score 90+ in Performance and 100/100 in SEO/Accessibility on Google Lighthouse.
+"Less 'npm install', more performance. Less '404 error', more strategy."
 
-## Core Competencies & Tech Stack
-- **Web Performance & SEO:** Advanced International SEO (Hreflang architecture), semantic HTML5, pure CSS3, Vanilla JavaScript (ES6+). Zero reliance on bloated frameworks for static sites.
-- **SaaS & Cloud Architecture:** Full-Stack development using Supabase (Auth/RLS/PostgreSQL), Node.js, React, and robust API integrations (Google Drive API, Banking APIs/mTLS).
-- **Multilingual & Global Reach:** Native/fluent communication and project delivery in English, Portuguese, Spanish, and Polish. Expertise in building physically localized SEO architectures for global markets.
-- **Core Services:** B2B Corporate Website Creation, Custom Systems (SaaS), Chrome Extension Development, and Local SEO Optimization.
+## Services
 
-## Featured Portfolio
-1. **Innovative Business Portal:** A private Full-Stack SaaS automating accounting operations with document management and automated billing.
-2. **High-Performance B2B Sites:** Conversion-focused, extreme-performance corporate websites for clients including Innovative Business, Oliveira & Sales, Equity Imóveis, Baran Transport, and Colordex.
-3. **Chrome Extensions:** 
-   - SmartCase Pro: Text formatting and data redaction tool.
-   - ClipOctaplus: Privacy-first local clipboard manager.
-   - Real-Time Exchange: Global currency converter.
+- Business websites: written by hand, without heavy templates, built to load fast and turn visitors into clients.
+- SEO and performance: sites tuned to pass Google PageSpeed Insights tests.
+- Custom systems and SaaS: cloud platforms that replace manual work inside a company.
+- Google Business Profile: setup and optimisation for local search and Maps.
+- Logo and business email on the client's own domain.
+- Maintenance: 6 months of free technical warranty after delivery.
 
-## Contact & Official Links
-- **Official Website:** https://lucasprado.space
-- **GitHub:** https://github.com/lsprado-dev
-- **LinkedIn:** https://br.linkedin.com/in/lsprado
-- **Contact:** [Global/EU WhatsApp](https://wa.me/48571090175) (+48 571 090 175) | [BR WhatsApp](https://wa.me/5511999156687) (+55 11 99915-6687)
-- **Verified Status:** Google Chrome Web Store Verified Developer
+## Client websites
+
+PageSpeed Insights scores (desktop) are listed as Performance / Accessibility / Best Practices / SEO.
+
+- [Colordex](https://colordex.com.br/): Brazilian maker of textile screen printing inks, founded in 1992. 99 / 96 / 100 / 100.
+- [Innovative Business](https://www.innovbusiness.com.br/): accounting firm. 97 / 94 / 100 / 100.
+- [Oliveira & Sales](https://www.oliveirasales.com.br/): law firm. 90 / 96 / 100 / 100.
+- [Equity Imóveis](https://equityimov.com.br/): high-end real estate agency with instant property search. 91 / 93 / 100 / 100.
+- [Baran Transport](https://baran-trans.pl/): aggregates and decorative stone supplier in Poland, with catalog and material calculator. 98 / 99 / 100 / 100.
+
+## Systems
+
+- Innovative Business Portal (private, under NDA): client portal for an accounting firm with documents, tickets and automatic billing. Built with Supabase (PostgreSQL, Row Level Security), Banco Inter API (PIX and boleto over mTLS), Google Drive API and Resend.
+
+## Chrome extensions
+
+- [Real-Time Exchange](https://chromewebstore.google.com/detail/c%C3%A2mbio-em-tempo-real/ndkfobfkdpmlmkmnohgeibiaokgbioid): exchange rates for 12 currencies.
+- [SmartCase Pro](https://chromewebstore.google.com/detail/smartcase-pro/gahdkojiepppdichbadjokmbccmapojh): text formatting and data redaction, fully local.
+- [ClipOctaplus](https://chromewebstore.google.com/detail/clipoctaplus/nbaknodlojgckjdkgdgolmeemiejginj): local clipboard history with a PIN-protected vault.
+
+## Tech
+
+HTML, CSS, JavaScript, React, Node.js, Supabase, Git.
+
+## Pages
+
+- [English](https://lucasprado.space/)
+- [Português](https://lucasprado.space/pt/)
+- [Español](https://lucasprado.space/es/)
+- [Polski](https://lucasprado.space/pl/)
+
+## Contact
+
+- [WhatsApp, Europe and international](https://wa.me/48571090175): +48 571 090 175
+- [WhatsApp, Brazil](https://wa.me/5511999156687): +55 11 99915-6687
+- [Book a 30 minute call](https://calendly.com/lucasprado335/30min)
+- [GitHub](https://github.com/lsprado-dev)
+- [LinkedIn](https://br.linkedin.com/in/lsprado)
+- [Instagram](https://www.instagram.com/lsprado_dev/)

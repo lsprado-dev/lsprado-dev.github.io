@@ -1,46 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="/sitemap-style.xsl"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  
-  <url>
-    <loc>https://lucasprado.space/pt/</loc>
-    <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucasprado.space/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://lucasprado.space/pt/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lucasprado.space/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://lucasprado.space/es/"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://lucasprado.space/pl/"/>
-  </url>
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
   <url>
     <loc>https://lucasprado.space/</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucasprado.space/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lucasprado.space/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://lucasprado.space/pt/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://lucasprado.space/es/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://lucasprado.space/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucasprado.space/"/>
+    <image:image><image:loc>https://lucasprado.space/iconProjects/lucas-prado.webp</image:loc></image:image>
+    <image:image><image:loc>https://lucasprado.space/iconProjects/share/en.jpg</image:loc></image:image>
+  </url>
+
+  <url>
+    <loc>https://lucasprado.space/pt/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucasprado.space/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lucasprado.space/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucasprado.space/es/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://lucasprado.space/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucasprado.space/"/>
+    <image:image><image:loc>https://lucasprado.space/iconProjects/lucas-prado.webp</image:loc></image:image>
+    <image:image><image:loc>https://lucasprado.space/iconProjects/share/pt.jpg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://lucasprado.space/es/</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucasprado.space/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://lucasprado.space/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lucasprado.space/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lucasprado.space/pt/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://lucasprado.space/es/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://lucasprado.space/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucasprado.space/"/>
+    <image:image><image:loc>https://lucasprado.space/iconProjects/lucas-prado.webp</image:loc></image:image>
+    <image:image><image:loc>https://lucasprado.space/iconProjects/share/es.jpg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://lucasprado.space/pl/</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucasprado.space/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://lucasprado.space/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lucasprado.space/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lucasprado.space/pt/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://lucasprado.space/es/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://lucasprado.space/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucasprado.space/"/>
+    <image:image><image:loc>https://lucasprado.space/iconProjects/lucas-prado.webp</image:loc></image:image>
+    <image:image><image:loc>https://lucasprado.space/iconProjects/share/pl.jpg</image:loc></image:image>
   </url>
 
 </urlset>
