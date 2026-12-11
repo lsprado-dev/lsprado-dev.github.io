@@ -16,6 +16,7 @@ Allow: /iconProjects/*
 # BLOQUEIOS ESTRATÉGICOS
 # Protege o "Crawl Budget" não deixando o robô perder tempo lendo o jogo
 Disallow: /Corgi_Game/
+Disallow: /corgigame/
 
 # Bloqueia parâmetros de URL inúteis para indexação (mas o CSS/JS acima escapam dessa regra)
 Disallow: /*?*
