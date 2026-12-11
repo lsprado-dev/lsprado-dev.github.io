@@ -1,0 +1,58 @@
+/* O Chrome aposentou o XSLT, então o visual do sitemap agora é só CSS.
+   Os robôs ignoram este arquivo, ele é pra quem é curioso. */
+@namespace s url("http://www.sitemaps.org/schemas/sitemap/0.9");
+@namespace x url("http://www.w3.org/1999/xhtml");
+@namespace img url("http://www.google.com/schemas/sitemap-image/1.1");
+
+s|urlset {
+    display: block;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 64px max(24px, calc(50% - 380px));
+    background: #0f0e17;
+    color: #fffffe;
+    font-family: Poppins, system-ui, 'Segoe UI', sans-serif;
+}
+
+s|urlset::before {
+    content: 'Sitemap.';
+    display: block;
+    font-size: 2.4rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+s|urlset::after {
+    content: 'lucasprado.space · English, Português, Español, Polski';
+    display: block;
+    border-top: 1px solid rgba(255, 255, 254, 0.1);
+    padding-top: 24px;
+    color: #a7a9be;
+    font-size: 0.85rem;
+}
+
+s|url {
+    display: block;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 254, 0.1);
+}
+
+s|loc {
+    display: block;
+    color: #ac95f7;
+    font-size: 1.05rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+s|lastmod {
+    display: block;
+    margin-top: 4px;
+    color: #a7a9be;
+    font: 0.85rem ui-monospace, Consolas, monospace;
+}
+
+s|lastmod::before { content: 'Updated '; }
+
+/* hreflang e imagens são assunto pros robôs */
+x|link, img|image { display: none; }
